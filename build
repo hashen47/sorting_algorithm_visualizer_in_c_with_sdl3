@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -xe
+
+cc=gcc
+flags="-pedantic -std=c2x"
+release_flags="-O3"
+debug_flags="-Wall -Werror -ggdb"
+bin="bin"
+src="src"
+so="so"
+
+$cc $flags $debug_flags -o $bin/main $src/* -L$so -lSDL3
