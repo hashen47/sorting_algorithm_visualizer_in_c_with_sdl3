@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../include/visualizer.h"
+#include "../include/app.h"
 
 
 int main(void)
@@ -7,8 +7,10 @@ int main(void)
 	SDL_Init(SDL_INIT_VIDEO);
 
 	bool is_running = true;
-	Visualizer visualizer = Visualizer_Init(1200, 900, 100);
-	SDL_CreateWindowAndRenderer("Sorting Algorithm Visualizer", visualizer.width, visualizer.height, 0, &(visualizer.window), &(visualizer.renderer));
+	int delay = 61;
+	App app = App_Init(1400, 900, 200);
+
+	SDL_CreateWindowAndRenderer("Sorting Algorithm Visualizer", app.dim.width, app.dim.height, 0, &(app.dim.window), &(app.dim.renderer));
 
 	while (is_running)
 	{
@@ -28,20 +30,36 @@ int main(void)
 							is_running = false;
 							break;
 						case SDLK_G:
-							Visualizer_Generate_Random_Col_Array(&visualizer);
+							App_Generate_Random_Cols(&app);
 							break;
 						case SDLK_V:
-							Visualizer_Info(&visualizer);
+							App_Info(&app);
+							break;
+						case SDLK_S:
+							App_Start(&app);
+							break;
+						case SDLK_P:
+							App_Pause(&app);
+							break;
+						case SDLK_EQUALS:
+							delay += 10;
+							break;
+						case SDLK_PLUS:
+							delay += 10;
+							break;
+						case SDLK_MINUS:
+							if (delay > 1) delay -= 10;
 							break;
 					}
 					break;
 			}
 		}
 
-		Visualizer_Draw_Cols(&visualizer);
+		App_Visualize(&app);
+		SDL_Delay(delay);
 	}
 
-	SDL_DestroyRenderer(visualizer.renderer);
+	SDL_DestroyRenderer(app.dim.renderer);
 	SDL_Quit();
 
 	return 0;
